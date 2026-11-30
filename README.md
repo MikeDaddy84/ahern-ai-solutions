@@ -2005,6 +2005,10 @@ Operational details and recovery steps live in the private Hermes workspace's
 
 The Ono-Sendai sidebar opens a three-pane mail client for an owner who has paired a mailbox device at `/portal/ono-sendai/setup`. The owner can search and read a folder, create a folder, move messages, change read status, compose, reply, reply all, and forward an original message with its attachments. The reader offers Star and Unstar for the selected message. These actions change the provider’s IMAP flagged state and preserve read status. The Overview shows recent starred inbox messages after its next sync. Select a linked message to open it in the matching mailbox, including messages beyond the first inbox page. Links carry the provider’s inbox UID and UIDVALIDITY so an expired link cannot open a different message. Paired devices publish inbox summaries from the same provider used by the reader.
 
+On November 30, 2026, a live check confirmed that a reply and a forward in the same inbox appeared as separate entries on Overview. Removing either star left the other entry visible. Each remaining link opened the exact message in its owning inbox, and both entries disappeared after both stars were removed.
+
+The production portal build, 93 portal tests, 94 Satori tests, eight Chicago timezone cases, 38 mail-worker tests, and the Docker Compose smoke test passed.
+
 Install the matching worker from the Ono-Sendai repository on the paired VM. Enter its printed device fingerprint in **Enable the mail client** on the owner setup page. The existing feed credentials continue to serve Overview. Rotating the feed requires pairing the device again. Before device pairing the mailbox route displays the existing summary.
 
 Mailbox actions require the owner session and CSRF token. The VM connects outbound with two credentials. Actions and results stay in memory in the current single-instance portal and expire on disconnect or timeout. The Gmail credential and submission deduplication database stay on the VM. Reading renders text and attachment names. Files in a forwarded original are included as an attached email.

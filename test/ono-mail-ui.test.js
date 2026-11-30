@@ -20,7 +20,8 @@ test('owner can open a folder and reader and explicitly submit a reply or forwar
     const results={
       folders:{address:'pilot@example.test',folders:[{id:'INBOX',name:'Inbox'},{id:'Projects',name:'Projects'}]},
       list:{validity:'9',messages:[{uid:17,sender:'Pat',subject:'<Work>',date:'',unread:true}],next:null},
-      read:{headers:{Subject:'<Work>',From:'Pat',To:'Owner',Cc:'',Date:''},body:'<script>private</script>',
+      star:{starred:request.starred},
+      read:{starred:false,headers:{Subject:'<Work>',From:'Pat',To:'Owner',Cc:'',Date:''},body:'<script>private</script>',
         attachments:['proposal.pdf'],replyTo:'pat@example.test',replyCc:'team@example.test'},
       send:{sent:true},move:{moved:true}
     };
@@ -34,6 +35,13 @@ test('owner can open a folder and reader and explicitly submit a reply or forwar
   assert.equal(doc.querySelector('.mail-body').textContent,'<script>private</script>');
   assert.equal(doc.querySelector('.mail-body script'),null);
   const action=name=>[...doc.querySelectorAll('#reader button')].find(b=>b.textContent===name);
+  for (const [label,target] of [['Star',true],['Unstar',false]]) {
+    action(label).click();await tick();
+    const change=calls.at(-1);
+    assert.deepEqual([change.action,change.account,change.folder,change.uid,change.validity,change.starred],
+      ['star','second','INBOX',17,'9',target]);
+    assert.ok(action(target?'Unstar':'Star'));
+  }
   for (const [label,kind] of [['Reply all','replyAll'],['Forward','forward']]) {
     action(label).click();await tick();
     const form=doc.querySelector('#composer');

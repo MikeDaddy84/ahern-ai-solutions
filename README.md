@@ -2003,7 +2003,7 @@ Operational details and recovery steps live in the private Hermes workspace's
 `crew-room/REMOTE-ACCESS.md`. Native Android apps remain future work.
 ## Ono-Sendai owner mailbox
 
-The Ono-Sendai sidebar opens a three-pane mail client for an owner who has paired a mailbox device at `/portal/ono-sendai/setup`. The owner can search and read a folder, create a folder, move messages, change read status, compose, reply, reply all, and forward an original message with its attachments. The Overview retains its starred-mail and unread summary.
+The Ono-Sendai sidebar opens a three-pane mail client for an owner who has paired a mailbox device at `/portal/ono-sendai/setup`. The owner can search and read a folder, create a folder, move messages, change read status, compose, reply, reply all, and forward an original message with its attachments. The reader offers Star and Unstar for the selected message. These actions change the provider’s IMAP flagged state and preserve read status. The Overview shows recent starred inbox messages after its next sync.
 
 Install the matching worker from the Ono-Sendai repository on the paired VM. Enter its printed device fingerprint in **Enable the mail client** on the owner setup page. The existing feed credentials continue to serve Overview. Rotating the feed requires pairing the device again. Before device pairing the mailbox route displays the existing summary.
 

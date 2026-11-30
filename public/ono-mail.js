@@ -113,6 +113,16 @@
       await api('seen',{...ref,seen:ref.unread});
       await list(); return 'Read status updated.';
     }));
+    if (typeof message.starred === 'boolean') {
+      const star = button(message.starred ? 'Unstar' : 'Star', async () => {
+        const result = await api('star', {...ref, starred:!message.starred});
+        message.starred = result.starred;
+        star.textContent = message.starred ? 'Unstar' : 'Star';
+        if (!message.starred && ref.folder !== 'INBOX') await list();
+        return message.starred ? 'Message starred.' : 'Star removed.';
+      });
+      tools.append(star);
+    }
     const dest=make('select');
     dest.setAttribute('aria-label','Destination folder');
     dest.append(new Option('Move to folder…',''),...state.folders.filter(f=>f.id!==state.folder).map(f=>new Option(f.name,f.id)));

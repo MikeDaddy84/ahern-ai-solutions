@@ -5,15 +5,17 @@ const { JSDOM } = require('jsdom');
 delete process.env.TURSO_DATABASE_URL; delete process.env.TURSO_AUTH_TOKEN;
 delete process.env.RESEND_API_KEY; delete process.env.SMTP_HOST; delete process.env.SITE_GATE_PASSWORD;
 const app = require('../server');
+const servicePaths = ['automation', 'custom-pcs', 'local-ai', 'websites', 'networks-cabling', 'ai-phone-agents']
+  .map(slug => '/services/' + slug);
 let server, origin;
 test.before(async () => { server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve)); origin = 'http://127.0.0.1:' + server.address().port; });
 test.after(() => server.close());
 test('pages, self-hosted 3D libraries, and service sitemap are available', async () => {
-  for (const path of ['/pc-builder', '/services/ai-phone-agents', '/services/automation', '/services/custom-pcs', '/services/local-ai', '/services/websites', '/services/networks-cabling', '/phone-agents.css', '/phone-home.css', '/vendor/three/three.module.js', '/vendor/three-addons/environments/RoomEnvironment.js', '/builder-scene.mjs']) assert.equal((await fetch(origin + path)).status, 200, path);
+  for (const path of ['/pc-builder', ...servicePaths, '/phone-agents.css', '/site-nav.css', '/vendor/three/three.module.js', '/vendor/three-addons/environments/RoomEnvironment.js', '/builder-scene.mjs']) assert.equal((await fetch(origin + path)).status, 200, path);
   assert.match(await (await fetch(origin + '/sitemap.xml')).text(), /services\/local-ai/);
 });
 test('audience journeys retain content, valid destinations, metadata, and inquiry handoffs', async () => {
-  const paths = ['/', '/services/ai-phone-agents', '/services/automation', '/services/custom-pcs', '/services/local-ai', '/services/websites', '/services/networks-cabling', '/pc-builder', '/resources'];
+  const paths = ['/', '/about', ...servicePaths, '/pc-builder', '/resources'];
   const docs = new Map();
   for (const path of paths) {
     const response = await fetch(origin + path);
@@ -21,16 +23,21 @@ test('audience journeys retain content, valid destinations, metadata, and inquir
     docs.set(path, new JSDOM(await response.text()).window.document);
   }
   const home = docs.get('/');
-  const homeSections = [...home.querySelectorAll('main > section')];
-  assert.ok(homeSections[0].classList.contains('phone-home-hero'), 'AI receptionist offer stays first');
-  assert.ok(homeSections[0].querySelector('a[href="/services/ai-phone-agents#packages"]'), 'offer links to full package details');
-  assert.ok(homeSections[1].querySelector('.audience-paths'), 'original homepage follows the phone offer');
-  assert.equal(home.querySelectorAll('.audience-paths a').length, 5);
-  assert.deepEqual(homeSections.slice(2).map(section => section.id), ['meet-mike', 'services', 'work-samples', 'process', 'faq', 'audit']);
-  assert.equal(home.querySelectorAll('.home-services > .pillar-card').length, 5);
-  for (const service of ['automation', 'custom-pcs', 'local-ai', 'websites', 'networks-cabling']) assert.ok(home.querySelector('#services a[href="/services/' + service + '"]'), 'broader service remains accessible: ' + service);
-  assert.ok(home.querySelector('#services'));
-  assert.ok(home.querySelector('.founder-section'));
+  const introduction = home.querySelector('main > section');
+  assert.equal(introduction.id, 'meet-mike');
+  assert.match(introduction.querySelector('h1').textContent, /Mike Ahern/i);
+  assert.match(introduction.textContent, /found(?:er|ed)/i);
+  assert.match(introduction.textContent, /Ahern\s*AI/i);
+  assert.ok(introduction.querySelector('img[alt*="Mike" i]'), 'founder portrait');
+  assert.ok(introduction.querySelector('a[href="/about"]'), 'founder biography');
+  assert.ok(introduction.querySelector('a[href="#services"], a[href="/#services"]'), 'all services');
+  const cards = [...home.querySelectorAll('#services .home-services > .pillar-card')];
+  assert.equal(cards.length, servicePaths.length);
+  const cardServices = cards.map(card => {
+    const destinations = [...card.querySelectorAll('a[href]')].map(link => link.getAttribute('href'));
+    return destinations.find(href => servicePaths.includes(href));
+  });
+  assert.deepEqual(cardServices.sort(), [...servicePaths].sort(), 'each service has its own pillar');
   assert.equal(home.querySelectorAll('.grid-pricing, .web-tiers, #hero-demo, [data-workflow-demo]').length, 0);
   assert.ok(docs.get('/services/automation').querySelector('#pricing .grid-pricing'));
   assert.ok(docs.get('/services/automation').querySelector('[data-workflow-demo]'));
@@ -47,14 +54,16 @@ test('audience journeys retain content, valid destinations, metadata, and inquir
   const interests = [...home.querySelectorAll('#interest option')].map(el => el.value);
   const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   for (const [path, doc] of docs) {
-    assert.equal(doc.querySelector('.nav a').getAttribute('href'), '/services/ai-phone-agents', 'phone agents lead navigation: ' + path);
-    assert.equal(doc.querySelectorAll('.nav > a').length, 6, 'desktop navigation: ' + path);
-    assert.equal(doc.querySelector('.header-actions .header-call').getAttribute('href'), 'tel:+12546934919', 'working call invitation: ' + path);
-    assert.ok(doc.querySelector('.mobile-menu a[href="/services/ai-phone-agents"]'), 'mobile phone navigation: ' + path);
+    assert.ok(doc.querySelector('.nav a[href="/about"]'), 'desktop founder biography: ' + path);
+    assert.ok(doc.querySelector('.nav a[href="/#services"], .nav a[href="#services"]'), 'desktop service directory: ' + path);
+    assert.ok(doc.querySelector('.header-contact[href="/#audit"], .header-contact[href="#audit"]'), 'project inquiry: ' + path);
+    for (const service of servicePaths) {
+      assert.ok(doc.querySelector('.mobile-menu a[href="' + service + '"]'), 'mobile link to ' + service + ' on ' + path);
+      assert.ok(doc.querySelector('.footer-nav a[href="' + service + '"]'), 'footer link to ' + service + ' on ' + path);
+    }
     const mobileCall = doc.querySelector('.mobile-menu a[href="tel:+12546934919"]');
     assert.equal(mobileCall.textContent.trim(), 'Call', 'compact mobile call link: ' + path);
     assert.equal(mobileCall.getAttribute('aria-label'), 'Call Jaylene at (254) 693-4919', 'accessible call destination: ' + path);
-    assert.ok(doc.querySelector('.footer-nav a[href="/services/ai-phone-agents#packages"]'), 'footer package navigation: ' + path);
     assert.ok(doc.querySelector('.mobile-menu a[href="/pc-builder"]'), 'mobile PC Builder navigation: ' + path);
     assert.ok(doc.querySelector('.footer-nav a[href="/pc-builder"]'), 'footer PC Builder navigation: ' + path);
     assert.equal(doc.querySelectorAll('h1').length, 1, path);

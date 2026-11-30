@@ -1,0 +1,88 @@
+[data-theme='light'] main {
+  --color-text-muted: #565850;
+}
+
+.founder-section {
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+  border-top: 0;
+}
+
+.founder-section .hero-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+.founder-section .eyebrow {
+  font-size: .875rem;
+}
+
+.founder-section .hero-title {
+  font-size: clamp(2.75rem, 5.6vw, 4.65rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+.founder-section .hero-title span {
+  display: block;
+  color: var(--color-primary);
+  font-size: .76em;
+  margin-top: .14em;
+}
+
+.founder-section .hero-sub {
+  color: var(--color-text);
+  font-size: clamp(1.125rem, 1.55vw, 1.35rem);
+  line-height: 1.5;
+  margin-top: 1.3rem;
+}
+
+.founder-background {
+  margin-top: 1rem;
+  max-width: 55ch;
+  color: var(--color-text-muted);
+}
+
+.home-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 23rem;
+  justify-self: end;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.home-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.home-services .pillar-card {
+  min-width: 0;
+  min-height: auto;
+  padding: clamp(1.25rem, 2.5vw, 1.8rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+.home-services .pillar-card h3 {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  margin-top: 0;
+}
+
+.home-services .pillar-card p {
+  font-size: 1rem;
+}
+
+.home-services .text-link {
+  color: var(--color-primary);
+  padding-top: 1.15rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 740px) {
+  .founder-section .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .home-portrait { max-width: 19rem; justify-self: start; }
+}

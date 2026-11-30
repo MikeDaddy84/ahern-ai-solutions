@@ -25,15 +25,18 @@
     body.append(box);
     if (note) body.append(node('p', note, 'overview-note'));
   }
-  function list(body, items, empty) {
+  function list(body, items, empty, linkFor) {
     if (!items.length) { body.append(node('p', empty, 'overview-empty')); return; }
     const ul = node('ul', undefined, 'overview-list');
     for (const item of items.slice(0, 4)) {
       const li = node('li');
-      if (item.label) li.append(node('span', item.label, 'overview-item-label' + (item.overdue ? ' is-overdue' : '')));
-      if (item.title) li.append(node('strong', item.title));
-      if (item.text) li.append(node('p', item.text));
-      if (item.meta) li.append(node('small', item.meta));
+      const href = linkFor?.(item);
+      const content = href ? node('a', undefined, 'overview-message-link') : li;
+      if (href) { content.href = href; li.append(content); }
+      if (item.label) content.append(node('span', item.label, 'overview-item-label' + (item.overdue ? ' is-overdue' : '')));
+      if (item.title) content.append(node('strong', item.title));
+      if (item.text) content.append(node('p', item.text));
+      if (item.meta) content.append(node('small', item.meta));
       ul.append(li);
     }
     body.append(ul);
@@ -114,7 +117,11 @@
       counts.append(link);
     }
     body.append(counts);
-    list(body, data.messages.map(m => ({title:m.subject || '(No subject)',text:m.sender,meta:[m.account,shortDate(m.received)].filter(Boolean).join(' · ')})), 'No starred or flagged inbox messages.');
+    list(body, data.messages.map(m => ({...m,title:m.subject || '(No subject)',text:m.sender,
+      meta:[m.account,shortDate(m.received)].filter(Boolean).join(' · ')})), 'No starred or flagged inbox messages.',
+      m => m.accountId && m.uid && m.validity
+        ? '/portal/ono-sendai/account/'+encodeURIComponent(m.accountId)+'?'+new URLSearchParams({uid:m.uid,validity:m.validity})
+        : null);
   }
   const renderers = { 'ono-sendai':renderMail, visits: renderVisits, satori: renderSatori, 'call-desk': renderCalls, relay: renderRelay, 'crew-room': renderCrew };
   function validSummary(id, data) {

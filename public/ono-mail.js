@@ -87,14 +87,9 @@
     for (const msg of data.messages) {
       const item = button('',async()=>{
         if (!leaveDraft()) return;
-        const ref = {folder:state.folder,validity:state.validity,uid:msg.uid};
-        const content = await api('read',ref);
-        state.selected = {...ref,unread:msg.unread};
-        state.message = content;
-        for (const row of items.querySelectorAll('button')) row.setAttribute('aria-pressed',String(row===item));
-        renderReader();
-        if (window.matchMedia('(max-width: 850px)').matches) reader.scrollIntoView({block:'start'});
+        await openMessage({folder:state.folder,validity:state.validity,uid:msg.uid}, msg.unread);
       });
+      item.dataset.uid = String(msg.uid);
       item.className='mail-row'+(msg.unread?' is-unread':'');
       item.append(make('span',msg.sender || '(Unknown sender)'),make('small',shortDate(msg.date)),
         make('strong',msg.subject || '(No subject)'));
@@ -102,6 +97,16 @@
     }
     if (!items.children.length) items.append(make('p',state.term?'No matching messages.':'This folder is empty.'));
     el('mail-more').hidden = !state.next;
+  }
+  async function openMessage(ref, unread) {
+    const content = await api('read',ref);
+    state.selected = {...ref,unread:content.unread ?? unread};
+    state.message = content;
+    for (const row of el('message-list').querySelectorAll('button')) {
+      row.setAttribute('aria-pressed',String(row.dataset.uid===String(ref.uid)));
+    }
+    renderReader();
+    if (window.matchMedia('(max-width: 850px)').matches) reader.scrollIntoView({block:'start'});
   }
   function renderReader() {
     const message=state.message, ref=state.selected, h=message.headers;
@@ -176,5 +181,15 @@
     return 'Message sent.';
   });
   window.addEventListener('beforeunload',e=>{if(state.draft){e.preventDefault();e.returnValue='';}});
-  run(async()=>{await folders();await list();});
+  run(async()=>{
+    await folders();
+    await list();
+    const params = new URLSearchParams(location.search);
+    if (!params.has('uid') && !params.has('validity')) return;
+    const uid = params.get('uid'), validity = params.get('validity');
+    if (!/^[1-9]\d{0,9}$/.test(uid || '') || Number(uid)>4294967295 || validity!==state.validity) {
+      throw new Error('This message link has expired. Refresh Overview to get its current link.');
+    }
+    await openMessage({folder:'INBOX',validity,uid:Number(uid)});
+  });
 })();

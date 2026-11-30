@@ -1,5 +1,24 @@
 # Ahern AI — Website
 
+## Company homepage — November 30, 2026
+
+The homepage introduces Mike Ahern, founder of Ahern AI, with his portrait and
+the story of his one-person technology business in Gordon, Texas. Visitors can
+read more [about Mike](https://ahernai.com/about), explore any of the six services, or request a
+general consultation. The service cards link directly to automation, custom
+PCs, private AI, websites and custom tools, networks and cabling, and managed
+AI phone agents.
+
+The general navigation points visitors toward services and consultation. The
+phone demonstration and package comparison live on the dedicated phone-agent
+page. Existing `/#phone-packages` bookmarks still lead to
+`/services/ai-phone-agents#packages`.
+
+The production build and all 92 website tests passed. Edge checks at 320,
+390, 768, 1100, and 1440 pixels covered both themes, the responsive service
+grid, menu navigation, and horizontal overflow. All six service pages loaded,
+and the phone-package consultation link preselected the correct service.
+
 ## Security status — November 24, 2026
 
 This read-only status check supersedes the current-status statements in the
@@ -734,26 +753,24 @@ portal account are already configured. Unrelated local backup work is excluded.
 
 ## AI phone agents — live, October 2, 2026
 
-Mike approved the reviewed update for production on October 2, 2026. Managed
-AI phone agents are now the main offer at [ahernai.com](https://ahernai.com).
+Mike approved the reviewed update for production on October 2, 2026. That
+release made managed AI phone agents the lead offer at [ahernai.com](https://ahernai.com).
 The approved website commit `b3511f8` was fast-forwarded to GitHub `main` and
 published through the existing Render automatic deployment workflow.
 
-The homepage leads with a call to Jaylene at **(254) 693-4919**
-(`tel:+12546934919`), identifies her as an AI receptionist, and invites callers
-to ask for Hideo, the AI manager. Both agents are identified as AI, and the
-demonstration is explicitly separate from per-agent subscriptions.
+The October homepage invited visitors to call Jaylene, the AI receptionist,
+at **(254) 693-4919** and ask for Hideo, the AI manager. The demonstration
+explained the difference between trying the agents and subscribing.
 
 **Homepage and mobile-menu refinement (October 2):** at Mike's request,
-commit `7a9e2c5` restores the original homepage below that phone-agent
+commit `7a9e2c5` restored the original homepage below that phone-agent
 introduction: “Get found. Get leads. Get time back.” and the five-service
 chooser, founder background, service cards, work examples, general process,
-FAQ, and consultation form. The restored headline is an H2, leaving one H1.
-The full phone-agent comparison and managed process remain on the dedicated
-service page; the top invitation links there. Existing `/#phone-packages`
-bookmarks forward to `/services/ai-phone-agents#packages`.
+FAQ, and consultation form. The restored headline was an H2, leaving one H1.
+The top invitation linked to the dedicated service page for the comparison and
+managed process.
 
-The mobile-menu phone entry now reads **Call**, with an accessible label
+The October mobile-menu phone entry read **Call**, with an accessible label
 identifying Jaylene and the number. Menu items can wrap within their grid
 columns, overriding the general no-wrap telephone rule that caused overlap.
 The fix applies to the homepage, shared service/blog pages, and PC Builder.
@@ -858,14 +875,12 @@ customer approves the quote before installation or repairs. Any assessment or
 travel charge is agreed before the visit. No fixed package price or online
 networking estimate is published; follow-up support is scoped separately.
 
-The fifth offer appears in the homepage service chooser and pillar grid,
-desktop/mobile navigation, footer, planning guides, sitemap, and homepage
-structured data. Desktop navigation keeps six links: Networks replaces Blog;
-Blog remains in the mobile menu and footer. Network assessment links select
+The September release added Networks to the homepage, desktop and mobile
+navigation, footer, planning guides, sitemap, and structured data. Networks
+replaced Blog in the desktop header. Network assessment links select
 Networks & cabling in the contact form, with prompts for site location,
 equipment, and connection needs. Contact validation and service analytics
-accept the new offer. The fifth homepage card spans the final desktop row and
-stacks on mobile. Existing service prices and portal behavior are unchanged.
+accept the offer.
 
 **Validation:** production build passed. The root suite passed 55 checks; the
 Crew Room cleanup hook failed with the previously documented Windows EPERM
@@ -1114,9 +1129,8 @@ and [CISA backup guidance](https://www.cisa.gov/stopransomware/ransomware-guide)
 
 ## Website offers and automation positioning — September 12, 2026
 
-Below the AI receptionist introduction, the homepage retains “Websites &
-Automations” and “Get found. Get leads. Get time back.” Website-only projects
-are an entry service: Website Starter
+The September homepage introduced website and automation work with “Get found.
+Get leads. Get time back.” Website-only projects are an entry service. Website Starter
 is $995 for one page, Business Website is $1,995 for up to five pages, and
 The Front Door starts at $2,995 for the Business Website plus one defined
 automation. Each website package includes two revision rounds within scope.
@@ -1246,7 +1260,7 @@ Deleting an account row alone does not delete its workspace records.
 
 ## Service growth implementation — September 2026
 
-All four services have equal homepage entry points. Existing pricing anchors,
+The four services offered at the time received equal homepage entry points. Existing pricing anchors,
 the PC configurator, and Express/Render/Turso hosting are retained.
 
 - Automation adds scoped Quickstart examples and a capacity-value calculator.
@@ -1384,12 +1398,10 @@ send when delivery is enabled. Older legacy contacts without outbox entries
 are not emailed. `.env.example` documents the addresses; changing it does not
 configure the production service. No mailbox password is needed for Resend.
 
-## Audience paths — September 2026
+## Public service pages
 
-The homepage leads with managed AI phone agents, followed by the original
-five-service chooser and broader-service grid. These retain entry points for automation buyers, gamers and creators, private-AI
-customers, website projects, and networks/cabling. Detailed pricing and demos
-live on their relevant pages.
+Each homepage service card leads to a dedicated page with details, pricing or
+quote information, and next steps.
 
 - `/services/ai-phone-agents`: the Jaylene/Hideo call invitation, Answering,
   Receptionist, and Manager packages, full terms, managed setup, and FAQs.
@@ -1419,9 +1431,8 @@ The existing Express/Render hosting is retained.
 
 ### Homepage credibility
 
-The `#meet-mike` introduction follows the phone-agent introduction and restored
-service chooser. It draws from the About page: twelve years in technical work,
-VoIP engineering at NextLink, and
+The founder introduction draws from the About page, including twelve years in
+technical work, VoIP engineering at NextLink, and
 Mike's progression to KCS VP/CTO in 2022. Keep these details aligned with
 `lib/pages.js`; they describe Mike's career, not Ahern AI client results.
 
@@ -1436,7 +1447,7 @@ setup). Their source filenames are respectively `WhatsApp Image 2023-12-06 at
 15.01.03_90a4556b.jpg`, `WhatsApp Image 2026-09-10 at 10.34.41 AM.jpeg`, and
 `WhatsApp Image 2026-09-10 at 10.25.11 AM.jpeg`.
 
-Images have intrinsic dimensions, descriptive alt text, and lazy loading.
+Images have intrinsic dimensions and descriptive alt text.
 Captions describe visible hardware without asserting customer engagements or
 results. Unselected originals stay in the local drop folder and are ignored by
 Git; only the three selected copies are included in a repository deployment.
@@ -1598,7 +1609,7 @@ principle holds: qualify first, then offer the calendar.
 ## The service-page build demo
 
 The live estimate terminal now lives on `/services/custom-pcs`, below the build
-options. The homepage hero instead offers the three audience paths. The demo
+options. The homepage links to the custom PC service page. The demo
 still reads the shared `public/pricing.js` model and hands the selected track
 to the full builder. Its markup is in `content/services/builderDemo.html`.
 
@@ -1798,12 +1809,12 @@ When this moves to live vendor pricing, `parts` is the seam: each entry
 grows a product id and `price` gets refreshed on a schedule. Nothing else
 needs to change.
 
-## Websites & custom tools
+## Early website offer (superseded)
 
-The fourth offering, at `/services/websites`. It is deliberately **not** a
-fourth service pillar: the three pillars stay three, and websites are a
-footnote under them (`.pillars-aside`) linking to their dedicated page. That's positioning, not layout convenience — this work is on the menu
-because it pulls automation work behind it, not because it's something to chase.
+The original three-pillar homepage listed websites beneath the service cards.
+The September 12 website packages replaced the early positioning and prices
+described below. Current offers are published on the
+[websites and custom tools page](https://ahernai.com/services/websites).
 
 Two things in that section are load-bearing and shouldn't be "corrected":
 
@@ -1831,16 +1842,11 @@ Pricing here is **not** in [public/pricing.js](public/pricing.js) — that file 
 the PC Builder's cost model and nothing else. These figures are copy, and live
 in the markup.
 
-### The header nav holds six items
+### Public navigation
 
-The desktop header carries AI Phone Agents / Automations / Custom PCs /
-Private AI / Websites / Networks alongside sign-in, the theme toggle, and Call
-Jaylene. Labels do not wrap. The mobile menu takes over at 1100px so the longer
-phone-agent label fits without horizontal scrolling. PC Builder remains in the
-mobile menu, footer, and custom PC service page. The footer carries the full set
-of services and package links. Narrow-phone header spacing is checked at 320px.
-The mobile telephone link reads Call; mobile labels wrap inside their columns
-so a long label cannot overlap the next link.
+The public header provides navigation, sign-in, theme switching, and a general
+consultation link. The homepage service cards link to all six offerings.
+Visitors can reach the PC Builder from the custom PC service page.
 
 ## Blog / reference builds
 

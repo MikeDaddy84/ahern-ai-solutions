@@ -78,7 +78,8 @@ test('Ono-Sendai pairs a single owner and publishes bounded, read-only headers',
   assert.equal((await post(reply,device,{id:setupJob.id,value:{id:'mail-abc'}})).status,204);
   assert.deepEqual(await (await pendingSetup).json(),{id:'mail-abc'});
   const a = {...payload.accounts[0],id:'pilot',address:'first@example.test',provider:'gmail'};
-  const b = {...a,id:'second',address:'second@example.test',unread:7};
+  const b = {...a,id:'second',address:'second@example.test',unread:7,
+    messages:a.messages.map(m=>({...m,uid:17,validity:'91'}))};
   const pending = {...b,id:'pending',address:'pending@example.test',last_ok:null,unread:null,messages:[]};
   const multi = {version:2,updated:now,accounts:[a,b,pending]};
   assert.equal((await push(token,{...multi,accounts:[a,a]})).status,400);
@@ -88,6 +89,9 @@ test('Ono-Sendai pairs a single owner and publishes bounded, read-only headers',
   assert.doesNotMatch(landing,/id="composer"/);
   const overview = await (await get(path,owner)).json();
   assert.equal(overview.unread,8);
+  const linked = overview.messages.find(m=>m.accountId==='second');
+  assert.deepEqual([linked.uid,linked.validity],[17,'91']);
+  assert.equal(overview.messages.find(m=>m.accountId==='pilot').validity,undefined);
   assert.deepEqual(overview.accounts.map(a=>a.unread),[1,7,null]);
   assert.deepEqual(overview.messages.map(m=>m.account).sort(),[a.address,b.address].sort());
   assert.match(await (await get('/portal/ono-sendai/account/second',owner)).text(),/data-account="second"/);

@@ -119,6 +119,9 @@
 @media(max-width:1150px) { .overview-card { grid-column:span 6; }.overview-visits { grid-column:span 12; }.overview-satori { grid-column:span 6; } }
 @media(max-width:700px) { .overview-welcome { align-items:flex-start; }.overview-welcome p:not(.portal-kicker) { font-size:.85rem; }.overview-controls time { display:none; }.overview-refresh { font-size:.75rem; padding:.5rem .7rem; }.overview-grid { gap:1rem; }.overview-card,.overview-grid:not(:has(.overview-visits)) .overview-card { grid-column:span 12; }.overview-card { padding:1.2rem; }.overview-metric strong { font-size:2.3rem; } }
 
+.overview-message-link { display:block; color:inherit; text-decoration:none; border-radius:4px; }
+.overview-message-link strong { text-decoration:underline; text-underline-offset:.18em; }
+.overview-message-link:hover strong, .overview-message-link:focus-visible strong { color:var(--accent, #51baa3); }
 .overview-mail-accounts { display: grid; gap: .4rem; margin-block: .75rem; }
 .overview-mail-accounts a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; align-items: baseline; color: inherit; text-decoration: none; }
 .overview-mail-accounts a:hover span, .overview-mail-accounts a:focus-visible span { text-decoration: underline; }

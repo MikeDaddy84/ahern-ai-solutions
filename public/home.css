@@ -69,7 +69,7 @@
 /* Leave a quiet area in the photograph for the title, even on ultrawide screens. */
 .studio-home .header:not(.scrolled) { background: #050c16; border-bottom-color: transparent; }
 .studio-hero { position: relative; isolation: isolate; background: #050c16; color: #fff; overflow: hidden; }
-.studio-hardware { position: absolute; inset: 0 0 0 auto; width: min(94%, 1630px); z-index: -1; }
+.studio-hardware { position: absolute; inset: 0 0 0 auto; width: min(80%, 1630px); z-index: -1; }
 .studio-hardware img { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
 .studio-hardware::after {
   content: '';

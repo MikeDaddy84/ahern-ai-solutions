@@ -13,8 +13,14 @@ page. Existing `/#phone-packages` bookmarks lead to
 `public/home.css` styles the homepage. `public/site-interior.css` supplies
 the shared public header and footer, service layouts, and article typography.
 `public/builder-refresh.css` styles the PC builder controls. The homepage
-loads a device-sized WebP of the illustrated Ethernet connector and a small
-crop of Mike’s original portrait. These assets ship with the site.
+loads a device-sized WebP of a desktop motherboard and a small crop of Mike’s
+original portrait. The desktop artwork is 82,352 bytes and the mobile crop is
+49,096 bytes.
+
+The previous homepage scored 97/100 on [Your Website Is Ugly](https://yourwebsiteisugly.com/).
+Its only failed check was image alt text. The featured hardware image now
+describes the processor, heatsink, and memory slots. The homepage route test
+checks that the featured image has a description.
 
 The production build and all 93 website tests passed. Edge checks covered the homepage at 320, 390,
 768, 1100, and 1440 pixels in both themes, keyboard menu dismissal, service
@@ -1453,7 +1459,7 @@ progression to KCS VP/CTO in 2022.
 reference projects as proposed approaches rather than completed customer work.
 Mike supplied the photos in `public/photos/`. The homepage uses his white
 tower and dual-monitor setup images, plus a WebP crop of his black-and-white
-office portrait. The separate orange Ethernet connector artwork was created
+office portrait. The separate motherboard artwork was created
 for the homepage. Workshop captions describe the hardware in Mike’s photographs.
 
 The display brand is **Ahern AI**. The registered entity is still Ahern AI

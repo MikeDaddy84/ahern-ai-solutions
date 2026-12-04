@@ -22,6 +22,7 @@
   --line: #42505d;
   --link: #ff9979;
 }
+.studio-home .logo-mark { background-image: url('/brand/studio-mark.webp'); }
 .studio-home main {
   --color-text: var(--ink);
   --color-text-muted: var(--muted);

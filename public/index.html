@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="Ahern AI | Mike Ahern, Founder · Gordon, Texas" />
   <meta name="twitter:description" content="Meet Mike Ahern, founder of Ahern AI in Gordon, Texas. Explore business automation, websites, custom PCs, private AI, networks and cabling, and managed AI phone agents." />
   <meta name="twitter:image" content="https://ahernai.com/brand/og-image.png" />
-  <link rel="icon" type="image/png" href="/brand/favicon.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png" />
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=studio-1" />
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="/growth.css?v=founder-1" />
   <link rel="stylesheet" href="/site-nav.css" />
   <link rel="stylesheet" href="/site-interior.css?v=studio-1" />
-  <link rel="stylesheet" href="/home.css?v=motherboard-1" />
+  <link rel="stylesheet" href="/home.css?v=assets-1" />
 
   <!-- The one LocalBusiness node for the site. It lives here, on the home page,
        rather than in lib/layout.js: crawlers expect a single such node at the
@@ -142,7 +142,9 @@
 
     <section class="studio-hero" id="meet-mike" aria-labelledby="founder-title">
       <picture class="studio-hardware">
+        <source media="(max-width: 720px)" type="image/avif" srcset="/images/studio-motherboard-mobile.avif" width="736" height="460" />
         <source media="(max-width: 720px)" srcset="/images/studio-motherboard-mobile.webp" width="736" height="460" />
+        <source type="image/avif" srcset="/images/studio-motherboard.avif" width="1280" height="720" />
         <img src="/images/studio-motherboard.webp" width="1280" height="720" alt="Desktop motherboard with a processor seated between a finned heatsink and memory slots" fetchpriority="high" />
       </picture>
       <div class="container studio-hero-inner" id="home-overview">
@@ -374,6 +376,6 @@
   </footer>
 
 
-  <script src="/script.js?v=studio-1"></script>
+  <script defer src="/script.js?v=studio-1"></script>
 </body>
 </html>

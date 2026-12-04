@@ -80,7 +80,12 @@ app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml').send(seo.sitemapXml());
 });
 
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  extensions: ['html'],
+  setHeaders(res, filePath) {
+    if (path.extname(filePath).toLowerCase() === '.avif') res.setHeader('Content-Type', 'image/avif');
+  }
+}));
 // Only the browser build is public. No CDN requests or server package files.
 app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules/three/build')));
 app.use('/vendor/three-addons', express.static(path.join(__dirname, 'node_modules/three/examples/jsm')));

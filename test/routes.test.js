@@ -14,6 +14,13 @@ test('pages, self-hosted 3D libraries, and service sitemap are available', async
   for (const path of ['/pc-builder', ...servicePaths, '/phone-agents.css', '/site-nav.css', '/vendor/three/three.module.js', '/vendor/three-addons/environments/RoomEnvironment.js', '/builder-scene.mjs']) assert.equal((await fetch(origin + path)).status, 200, path);
   assert.match(await (await fetch(origin + '/sitemap.xml')).text(), /services\/local-ai/);
 });
+test('homepage AVIF images are served with the AVIF media type', async () => {
+  for (const filename of ['studio-motherboard-mobile.avif', 'studio-motherboard.avif']) {
+    const response = await fetch(`${origin}/images/${filename}`, { method: 'HEAD' });
+    assert.equal(response.status, 200, filename);
+    assert.equal(response.headers.get('content-type'), 'image/avif', filename);
+  }
+});
 test('audience journeys retain content, valid destinations, metadata, and inquiry handoffs', async () => {
   const paths = ['/', '/about', ...servicePaths, '/pc-builder', '/resources'];
   const docs = new Map();

@@ -29,6 +29,7 @@ test('audience journeys retain content, valid destinations, metadata, and inquir
   assert.match(introduction.textContent, /found(?:er|ed)/i);
   assert.match(introduction.textContent, /Ahern\s*AI/i);
   assert.ok(introduction.querySelector('img[alt*="Mike" i]'), 'founder portrait');
+  assert.ok(introduction.querySelector('.studio-hardware img').alt.trim(), 'describe the featured hardware');
   assert.ok(introduction.querySelector('a[href="/about"]'), 'founder biography');
   assert.ok(introduction.querySelector('a[href="#services"], a[href="/#services"]'), 'all services');
   const cards = [...home.querySelectorAll('#services .home-services > .pillar-card')];

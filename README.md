@@ -13,14 +13,19 @@ page. Existing `/#phone-packages` bookmarks lead to
 `public/home.css` styles the homepage. `public/site-interior.css` supplies
 the shared public header and footer, service layouts, and article typography.
 `public/builder-refresh.css` styles the PC builder controls. The homepage
-loads a device-sized WebP of a desktop motherboard and a small crop of Mike’s
-original portrait. The desktop artwork is 82,352 bytes and the mobile crop is
-49,096 bytes.
+loads a device-sized image of a desktop motherboard and a small crop of
+Mike’s original portrait. The browser requests the matching AVIF at high
+priority (36,861 bytes on desktop or 21,936 bytes on mobile). WebP versions
+are available for browsers without AVIF support. The homepage mark and
+favicon together transfer 315,855 fewer bytes than their original images.
 
 The previous homepage scored 97/100 on [Your Website Is Ugly](https://yourwebsiteisugly.com/).
 Its only failed check was image alt text. The featured hardware image now
 describes the processor, heatsink, and memory slots. The homepage route test
-checks that the featured image has a description.
+checks that the featured image has a description. A production rescan gave
+the image 10/10 and SEO 100/100. That scan timed the largest contentful paint
+at 3.1 seconds. Cold mobile browser runs identified the motherboard as the
+largest painted element, which informed the image optimizations.
 
 The production build and all 93 website tests passed. Edge checks covered the homepage at 320, 390,
 768, 1100, and 1440 pixels in both themes, keyboard menu dismissal, service

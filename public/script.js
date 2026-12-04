@@ -194,8 +194,12 @@
   function showSuccess() {
     var heading = document.querySelector('#audit .section-title');
     if (form) form.style.display = 'none';
-    if (success) success.hidden = false;
     if (heading) heading.textContent = 'Your consultation request is in.';
+    if (success) {
+      success.hidden = false;
+      success.querySelector('h3').focus({ preventScroll: true });
+      success.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
+    }
   }
 
   // ---------- Lightweight first-party pageview beacon -> /api/track ----------

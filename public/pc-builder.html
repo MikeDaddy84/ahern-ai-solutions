@@ -30,17 +30,11 @@
   <link rel="stylesheet" href="/studio.css?v=studio-2" />
   <link rel="stylesheet" href="/phone-agents.css?v=phones-1" />
   <link rel="stylesheet" href="/site-nav.css" />
+  <link rel="stylesheet" href="/site-interior.css?v=studio-1" />
+  <link rel="stylesheet" href="/builder-refresh.css?v=studio-1" />
   <script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three-addons/"}}</script>
 </head>
 <body class="builder-page">
-  <canvas id="matrix-rain" aria-hidden="true"></canvas>
-  <div class="bg-aurora" aria-hidden="true">
-    <span class="aurora-blob aurora-1"></span>
-    <span class="aurora-blob aurora-2"></span>
-    <span class="aurora-blob aurora-3"></span>
-    <span class="aurora-blob aurora-4"></span>
-  </div>
-  <div class="scanlines" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- HEADER -->
@@ -85,9 +79,8 @@
   <main id="main">
     <!-- BUILDER HERO -->
     <section class="container builder-hero">
-      <p class="eyebrow">The build studio</p>
-      <h1>Your next machine.<br><span>Piece by piece.</span></h1>
-      <p>Start with what you want to do. Watch the hardware come together as you find your fit.</p>
+      <h1>PC build studio<span aria-hidden="true">.</span></h1>
+      <p>Choose what you’ll use your PC for. See the parts come together in 3D and get a running estimate.</p>
     </section>
 
     <!-- BUILDER -->
@@ -96,7 +89,7 @@
         <div class="builder-layout">
           <div class="builder-showroom">
             <section class="device-stage" aria-label="Interactive 3D build preview">
-              <div class="stage-heading"><span class="stage-kicker">AHERN / BUILD STUDIO</span><span class="stage-badge" id="device-type">Your blank canvas</span></div>
+              <div class="stage-heading"><h2>Build preview</h2><span id="device-type">Your blank canvas</span></div>
               <div id="device-viewport" class="device-viewport">
                 <p id="device-fallback" class="device-fallback">Loading the 3D preview. Your build choices and estimate work independently below.</p>
               </div>
@@ -104,10 +97,10 @@
                 <button type="button" id="device-explode" aria-pressed="false">Explode view</button>
                 <button type="button" id="device-left" aria-label="Rotate device left">↶</button>
                 <button type="button" id="device-right" aria-label="Rotate device right">↷</button>
-                <button type="button" id="device-reset">Reset view</button>
+                <button type="button" id="device-reset" aria-label="Reset view">Reset</button>
                 <button type="button" id="device-motion" aria-pressed="true">Motion on</button>
               </div>
-              <div class="stage-caption"><p id="device-caption" role="status" aria-live="polite">Choose a purpose to start your build.</p><span>Drag to rotate · representative parts, final models confirmed in your quote</span></div>
+              <div class="stage-caption"><p id="device-caption" role="status" aria-live="polite">Choose a purpose to start your build.</p><span>Drag to rotate. The preview shows representative parts.</span></div>
             </section>
             <aside class="builder-rig" id="builder-rig" aria-label="Your build so far"></aside>
           </div>
@@ -119,9 +112,9 @@
 
     <!-- FALLBACK CTA -->
     <section class="section section-alt">
-      <div class="container narrow builder-fallback">
-        <p class="section-title">Would rather just talk it through?</p>
-        <p class="section-sub">Skip the sandbox and book a free consultation — same outcome, a real conversation.</p>
+      <div class="container builder-fallback">
+        <div><h2 class="section-title">Want a hand choosing parts?</h2>
+        <p class="section-sub">Talk through your workload and budget with Mike.</p></div>
         <a class="btn btn-primary" href="/#audit">Book a free consultation</a>
       </div>
     </section>

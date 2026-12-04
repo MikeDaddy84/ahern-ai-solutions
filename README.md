@@ -1,23 +1,37 @@
 # Ahern AI — Website
 
-## Company homepage — November 30, 2026
+## Public website design · December 3, 2026
 
-The homepage introduces Mike Ahern, founder of Ahern AI, with his portrait and
-the story of his one-person technology business in Gordon, Texas. Visitors can
-read more [about Mike](https://ahernai.com/about), explore any of the six services, or request a
-general consultation. The service cards link directly to automation, custom
-PCs, private AI, websites and custom tools, networks and cabling, and managed
-AI phone agents.
-
-The general navigation points visitors toward services and consultation. The
-phone demonstration and package comparison live on the dedicated phone-agent
-page. Existing `/#phone-packages` bookmarks still lead to
+The public site uses the Neon Design Skill with an ink-navy masthead, orange
+actions, and responsive light and dark themes. The homepage introduces Mike
+Ahern in Gordon, Texas. Visitors can open his biography, explore six services,
+view his workshop photos, try the 3D PC builder, or request a consultation.
+The AI phone demonstration and package comparison live on the phone-agent
+page. Existing `/#phone-packages` bookmarks lead to
 `/services/ai-phone-agents#packages`.
 
-The production build and all 92 website tests passed. Edge checks at 320,
-390, 768, 1100, and 1440 pixels covered both themes, the responsive service
-grid, menu navigation, and horizontal overflow. All six service pages loaded,
-and the phone-package consultation link preselected the correct service.
+`public/home.css` styles the homepage. `public/site-interior.css` supplies
+the shared public header and footer, service layouts, and article typography.
+`public/builder-refresh.css` styles the PC builder controls. The homepage
+loads a device-sized WebP of the illustrated Ethernet connector and a small
+crop of Mike’s original portrait. These assets ship with the site.
+
+The production build and all 93 website tests passed. Edge checks covered the homepage at 320, 390,
+768, 1100, and 1440 pixels in both themes, keyboard menu dismissal, service
+links, theme persistence, and the phone-package consultation handoff. All six
+service pages, the public reading pages, and planning guides were checked on
+desktop and mobile. The PC builder’s 3D view, parts drawer, camera controls,
+and build selection were exercised at 320, 390, and 1440 pixels. The redesign
+uses the existing deployment configuration.
+
+After a successful consultation request, keyboard focus moves to the
+confirmation heading. A simulated submission in each mobile theme verified
+that the sticky header leaves the confirmation visible.
+
+The release audit identified issues in the previously locked WebSocket and
+file-matching dependencies. Both lockfiles now select compatible updates,
+including `ws` 8.23.1. The website and embedded Satori npm audits each
+reported zero vulnerabilities on December 3, 2026.
 
 ## Security status — November 24, 2026
 
@@ -1431,34 +1445,30 @@ The existing Express/Render hosting is retained.
 
 ### Homepage credibility
 
-The founder introduction draws from the About page, including twelve years in
-technical work, VoIP engineering at NextLink, and
-Mike's progression to KCS VP/CTO in 2022. Keep these details aligned with
-`lib/pages.js`; they describe Mike's career, not Ahern AI client results.
+The founder introduction links to Mike’s biography in `lib/pages.js`. It
+covers twelve years in technical work, VoIP engineering at NextLink, and his
+progression to KCS VP/CTO in 2022.
 
 `#work-samples` links to the working PC builder and separately labels the two
 reference projects as proposed approaches rather than completed customer work.
-The builder's 3D model is described as an illustration, not a build photograph.
-
-Mike supplied photos in `public/photos/`. The homepage uses three unchanged
-copies with descriptive filenames: `mike-ahern.jpg` (black-and-white office
-portrait), `white-pc.jpg` (white tower), and `desktop-setup.jpg` (dual-monitor
-setup). Their source filenames are respectively `WhatsApp Image 2023-12-06 at
-15.01.03_90a4556b.jpg`, `WhatsApp Image 2026-09-10 at 10.34.41 AM.jpeg`, and
-`WhatsApp Image 2026-09-10 at 10.25.11 AM.jpeg`.
-
-Images have intrinsic dimensions and descriptive alt text.
-Captions describe visible hardware without asserting customer engagements or
-results. Unselected originals stay in the local drop folder and are ignored by
-Git; only the three selected copies are included in a repository deployment.
-No stock portrait or generated build photo is used.
+Mike supplied the photos in `public/photos/`. The homepage uses his white
+tower and dual-monitor setup images, plus a WebP crop of his black-and-white
+office portrait. The separate orange Ethernet connector artwork was created
+for the homepage. Workshop captions describe the hardware in Mike’s photographs.
 
 The display brand is **Ahern AI**. The registered entity is still Ahern AI
 Solutions, and that longer name stays on the copyright line in the footer and
 anywhere else the legal name is what's wanted — display brand and legal entity
 are allowed to differ.
 
-### The lockup
+### The public masthead
+
+The public header and footer pair the original Ahern AI mark with a white
+Cabinet Grotesk wordmark in title case. The site’s primary action color is
+`#ff7448` on ink navy. The gradient version below remains in the original
+brand artwork and social preview.
+
+### Original gradient lockup
 
 The lockup is deliberately **two pieces, not one image**:
 
@@ -1513,10 +1523,7 @@ what the CSS does). `public/brand/logo.png` is the **superseded** pre-rename
 lockup, kept only for reference — it still reads "Ahern AI Solutions" and should
 not be used on the site.
 
-The site's primary accent stays the cyberpunk green (`--color-primary`) for
-buttons and CTAs; blue and orange are layered in as secondary accents
-(blue for inline text links and nav hover, orange for the pricing "featured"
-badge) rather than a full palette swap.
+The earlier palette remains in the base stylesheet for legacy surfaces.
 
 ## Local development
 

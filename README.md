@@ -44,6 +44,17 @@ file-matching dependencies. Both lockfiles now select compatible updates,
 including `ws` 8.23.1. The website and embedded Satori npm audits each
 reported zero vulnerabilities on December 3, 2026.
 
+### Repeating a website audit
+
+Invoke `$eval-website` in the Codex project you want to assess. The skill
+finds the project's public URL, runs the free grader, and checks each finding
+against the current source before applying a fix. For local-only work, it
+can use a saved report. It verifies fixes locally and records a new score
+once the grader has scanned a deployment containing the changes.
+
+Eval Website is installed in Mike's personal Codex skills directory. It passed
+the skill validator, and Codex confirmed discovery inside and outside this project.
+
 ## Security status — November 24, 2026
 
 This read-only status check supersedes the current-status statements in the

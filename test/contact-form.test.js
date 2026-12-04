@@ -68,6 +68,7 @@ test('phone-agent inquiry prefill, recovery, and analytics require durable succe
   assert.equal(new Set(requests.map(request => request.requestId)).size, 1);
   assert.equal(form.style.display, 'none');
   assert.equal(w.document.querySelector('#audit-success').hidden, false);
+  assert.equal(w.document.activeElement, w.document.querySelector('#audit-success h3'));
   const { lead } = require('../lib/contact').validate(requests[2]);
   assert.equal(lead.interest, 'AI phone agents');
   assert.match(lead.message, /Project details: Receptionist; one booking calendar/);

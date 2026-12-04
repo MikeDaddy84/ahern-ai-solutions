@@ -24,6 +24,15 @@ desktop and mobile. The PC builder’s 3D view, parts drawer, camera controls,
 and build selection were exercised at 320, 390, and 1440 pixels. The redesign
 uses the existing deployment configuration.
 
+After a successful consultation request, keyboard focus moves to the
+confirmation heading. A simulated submission in each mobile theme verified
+that the sticky header leaves the confirmation visible.
+
+The release audit identified issues in the previously locked WebSocket and
+file-matching dependencies. Both lockfiles now select compatible updates,
+including `ws` 8.23.1. The website and embedded Satori npm audits each
+reported zero vulnerabilities on December 3, 2026.
+
 ## Security status — November 24, 2026
 
 This read-only status check supersedes the current-status statements in the

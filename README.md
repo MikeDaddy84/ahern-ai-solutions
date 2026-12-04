@@ -19,13 +19,13 @@ priority (36,861 bytes on desktop or 21,936 bytes on mobile). WebP versions
 are available for browsers without AVIF support. The homepage mark and
 favicon together transfer 315,855 fewer bytes than their original images.
 
-The previous homepage scored 97/100 on [Your Website Is Ugly](https://yourwebsiteisugly.com/).
-Its only failed check was image alt text. The featured hardware image now
-describes the processor, heatsink, and memory slots. The homepage route test
-checks that the featured image has a description. A production rescan gave
-the image 10/10 and SEO 100/100. That scan timed the largest contentful paint
-at 3.1 seconds. Cold mobile browser runs identified the motherboard as the
-largest painted element, which informed the image optimizations.
+On December 3, 2026, the live homepage scored **100/100** on
+[Your Website Is Ugly](https://yourwebsiteisugly.com/). All 18 core checks
+passed. The grader measured a 2.0-second Largest Contentful Paint and a
+130 KB page weight. The earlier 97/100 report flagged the empty description
+on the featured image. Its replacement describes the motherboard, processor,
+heatsink, and memory slots. Route tests cover the description and the
+`image/avif` response type for both image sizes.
 
 The production build and all 93 website tests passed. Edge checks covered the homepage at 320, 390,
 768, 1100, and 1440 pixels in both themes, keyboard menu dismissal, service
